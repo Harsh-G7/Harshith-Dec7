@@ -24,7 +24,7 @@ resource "docker_container" "app" {
   command = [
     "sh",
     "-c",
-    "pip install --no-cache-dir -r /app/requirements.txt && exec gunicorn --bind 0.0.0.0:5000 --workers 2 --access-logfile - app:app"
+    "pip install --no-cache-dir -r /app/requirements.txt && exec gunicorn --chdir /app --bind 0.0.0.0:5000 --workers 2 --access-logfile - app:app"
   ]
 
   env = [
@@ -71,3 +71,4 @@ resource "docker_container" "web" {
 
   depends_on = [docker_container.app]
 }
+
