@@ -1,0 +1,30 @@
+# Terraform working directory and state
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+
+# Saved Terraform plans and local overrides
+*.tfplan
+*.plan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Credentials and environment files
+*.pem
+*.key
+.env
+*.tfvars
+!example.tfvars
+
+# Python and editor artifacts
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+
+# Local verification evidence
+evidence/
+
