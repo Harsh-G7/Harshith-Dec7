@@ -47,7 +47,7 @@ if ($health.status -ne "healthy" -or $health.service -ne "flask-app") {
 Write-Host "PASS: Nginx reached Flask and returned a healthy response."
 
 Write-Host "Checking Nginx security headers..."
-$response = Invoke-WebRequest -Uri "$baseUrl/health"
+$response = Invoke-WebRequest -UseBasicParsing -Uri "$baseUrl/health"
 $requiredHeaders = @(
     "Content-Security-Policy",
     "Referrer-Policy",
@@ -63,3 +63,4 @@ foreach ($header in $requiredHeaders) {
 }
 
 Write-Host "All automated verification checks passed."
+
