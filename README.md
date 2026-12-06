@@ -34,6 +34,14 @@ terraform plan -out=deployment.tfplan
 terraform apply deployment.tfplan
 ```
 
+On Windows, the same deployment and verification steps can be run together with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\deploy-and-verify.ps1
+```
+
+The script saves a copy of its terminal output in `evidence/deployment.txt` for the Canvas evidence.
+
 ## Verify
 
 ```powershell
@@ -63,6 +71,12 @@ terraform destroy
 ```
 
 Confirm the prompt with `yes`. The expected result is `Destroy complete`.
+
+The included Windows helper performs the same cleanup and saves the output:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\destroy.ps1
+```
 
 ## Evidence checklist
 
