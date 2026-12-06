@@ -23,7 +23,24 @@ if ($appPorts) {
 Write-Host "PASS: Flask port 5000 is private."
 
 Write-Host "Checking Flask health endpoint through Nginx..."
-$health = Invoke-RestMethod -Uri "$baseUrl/health"
+$health = $null
+$maximumAttempts = 30
+
+for ($attempt = 1; $attempt -le $maximumAttempts; $attempt++) {
+    try {
+        $health = Invoke-RestMethod -Uri "$baseUrl/health"
+        break
+    }
+    catch {
+        if ($attempt -eq $maximumAttempts) {
+            throw "Flask did not become ready after $maximumAttempts attempts. Last error: $($_.Exception.Message)"
+        }
+
+        Write-Host "Flask is still starting ($attempt/$maximumAttempts). Retrying in 2 seconds..."
+        Start-Sleep -Seconds 2
+    }
+}
+
 if ($health.status -ne "healthy" -or $health.service -ne "flask-app") {
     throw "Unexpected health response: $($health | ConvertTo-Json -Compress)"
 }
